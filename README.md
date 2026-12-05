@@ -1,43 +1,54 @@
 # Python QR Code Generator
 
-A lightweight Python CLI tool that turns any URL or text (such as your GitHub, LinkedIn, or portfolio link) into a clean PNG QR code with customizable colors.
+Python command line utility for generating QR codes with customizable features like smart presets for URLs, Wi-Fi, vCards and pre-filled emails.
 
 ## Features
 
-- Generates high-resolution PNG QR codes from any URL or text
-- Supports custom foreground and background colors (color names or hex codes like `#1a1b27`)
-- Automatically saves generated images into an `output/` folder
-- Auto-sizes QR version based on input length
+- **4 Smart Presets:**
+  - **URL / Text:** Share your GitHub, LinkedIn and other social media or portfolio links
+  - **Wi-Fi Network:** Instant-connecting Wi-Fi QR (`WPA`, `WEP`, or unprotected connections)
+  - **vCard Contact:** Store name, telephone number, email and website address with one QR scan
+  - **Email (`mailto:`):** Pre-filled recipient, subject and message text
+- Customize QR code's foreground and background colors using color names or hexadecimal codes (`#1a1b27`)
+- Saves PNG files automatically in `output/` directory
 
-## Setup
+## Installation
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Usage
+## Running
 
 ```bash
 python qr_generator.py
 ```
 
-### Example
+### Example (Wi-Fi Preset)
 
 ```text
 === Python QR Code Generator ===
-Enter URL or text: [https://github.com/rajnandinibaruah26](https://github.com/rajnandinibaruah26)
-Output filename [qrcode.png]: github_qr.png
+1. URL / Plain Text
+2. Wi-Fi Network
+3. vCard Contact
+4. Email (mailto)
+
+Choose a preset (1-4): 2
+Wi-Fi Network Name (SSID): CampusWiFi
+Security (WPA / WEP / nopass) [WPA]: WPA
+Wi-Fi Password: ********
+Output filename [wifi_qr.png]: campus_wifi.png
 QR color [black]: #1a1b27
 Background color [white]: white
-QR code saved to: output/github_qr.png
+QR code saved to: output/campus_wifi.png
 ```
 
-## Project Structure
+## File Structure
 
 ```text
 qr-code-generator/
   qr_generator.py
   requirements.txt
-  output/            # Created automatically when you generate a QR code
+  output/            # Automatically generated on QR generation
   README.md
 ```
